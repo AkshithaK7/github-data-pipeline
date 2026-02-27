@@ -148,8 +148,6 @@ Metabase UI → `http://localhost:3001`
 
 The setup script creates the admin account, connects MotherDuck, and syncs the schema — no manual steps needed. It is safe to re-run.
 
-![Metabase Dashboard](assets/metabase%20viz.png)
-
 ---
 
 ## Data Models
