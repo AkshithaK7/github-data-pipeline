@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: silver_pr_events
+    description: Pull request events with PR metadata extracted from payload. Human actors only.
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+      - name: user_name
+        tests:
+          - not_null
+      - name: repo_name
+        tests:
+          - not_null
+      - name: created_at
+        tests:
+          - not_null
+      - name: pr_action
+        tests:
+          - not_null
+          - accepted_values:
+              values: [opened, closed, merged, labeled, unlabeled, synchronize,
+                       assigned, unassigned, review_requested, review_request_removed,
+                       ready_for_review, locked, unlocked, converted_to_draft, reopened, edited]
+
+  - name: silver_push_events
+    description: Push events with branch and commit metadata extracted from payload. Human actors only.
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+      - name: user_name
+        tests:
+          - not_null
+      - name: repo_name
+        tests:
+          - not_null
+      - name: created_at
+        tests:
+          - not_null
+
+  - name: silver_issue_events
+    description: Issue comment events with issue metadata extracted from payload. Human actors only.
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+      - name: user_name
+        tests:
+          - not_null
+      - name: repo_name
+        tests:
+          - not_null
+      - name: created_at
+        tests:
+          - not_null
+      - name: issue_action
+        tests:
+          - not_null
+          - accepted_values:
+              values: [created, edited, deleted]
+
+  - name: silver_watch_events
+    description: Watch (star) events. Human actors only.
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+      - name: user_name
+        tests:
+          - not_null
+      - name: repo_name
+        tests:
+          - not_null
+      - name: created_at
+        tests:
+          - not_null
+      - name: watch_action
+        tests:
+          - not_null
+          - accepted_values:
+              values: [started]

@@ -1,0 +1,25 @@
+# secrets
+.env
+
+# OS
+.DS_Store
+**/.DS_Store
+
+# Airflow / Astronomer
+airflow_settings.yaml
+airflow-webserver.pid
+webserver_config.py
+airflow.cfg
+airflow.db
+
+# Python
+__pycache__/
+**/__pycache__/
+.venv/
+.pytest_cache/
+
+# dbt logs (root-level, outside dbt project)
+include/logs/
+
+# Metabase persisted data
+metabase/data/

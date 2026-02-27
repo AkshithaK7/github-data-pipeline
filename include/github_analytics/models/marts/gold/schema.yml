@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: gold_repo_activity_daily
+    description: >
+      Daily activity rollup per repository across all event types.
+      Primary source for time-series dashboards in Metabase.
+    columns:
+      - name: repo_name
+        tests:
+          - not_null
+      - name: activity_date
+        tests:
+          - not_null
+      - name: push_count
+        tests:
+          - not_null
+      - name: prs_opened
+        tests:
+          - not_null
+      - name: prs_merged
+        tests:
+          - not_null
+      - name: stars_earned
+        tests:
+          - not_null
+      - name: total_events
+        tests:
+          - not_null
+
+  - name: gold_trending_repos
+    description: >
+      Lifetime activity rollup per repository, ordered by total events.
+      Designed for leaderboard and ranking views in Metabase.
+    columns:
+      - name: repo_name
+        tests:
+          - unique
+          - not_null
+      - name: total_events
+        tests:
+          - not_null
+
+  - name: gold_developer_activity_daily
+    description: >
+      Daily contribution rollup per human developer across pushes and pull requests.
+      Designed for top-contributors views in Metabase.
+    columns:
+      - name: user_name
+        tests:
+          - not_null
+      - name: activity_date
+        tests:
+          - not_null
+      - name: total_contributions
+        tests:
+          - not_null

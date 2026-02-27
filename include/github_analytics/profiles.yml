@@ -1,0 +1,7 @@
+github_analytics:
+  outputs:
+    dev:
+      type: duckdb
+      path: 'md:github_analytics'
+      threads: 4
+  target: dev
